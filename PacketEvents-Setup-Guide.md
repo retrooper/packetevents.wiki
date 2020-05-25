@@ -1,6 +1,6 @@
 You can either download the files, or you can use a tool like Gradle, Maven, sbt, or leiningen.
 
-### How to download files
+###  Method 1(without maven / gradle, sbt or leiningen)
 
 Step 1: Open this URL in your browser.
 
@@ -19,10 +19,10 @@ Step 4: Drag the me folder in the shown directory into your source folder(or src
 ![](http://cdn.discordapp.com/attachments/639919305051603004/714523928042930286/step_4.PNG)
 ### How to use with Gradle, Maven, sbt and leiningen
 
+### Method 2
 Have a look at 
 http://github.com/purplexdev/packetevents/blob/master/README.md
 
-## 2. PacketEvents API examples
 
 
 
