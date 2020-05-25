@@ -1,6 +1,3 @@
-# packetevents wiki
-***
-
 ## 1. Downloading
 
 You can either download the files, or you can use Gradle, Maven, sbt, or leiningen.
@@ -22,3 +19,7 @@ Step 3: Click on the "Download ZIP button"
 Step 4: Drag the me folder in the shown directory into your source folder(or src/main/java if using maven)
 
 ![](https://cdn.discordapp.com/attachments/639919305051603004/714523928042930286/step_4.PNG)
+### How to use with Gradle, Maven, sbt and leiningen
+
+Have a look at 
+![](https://github.com/purplexdev/packetevents/blob/master/README.md)
