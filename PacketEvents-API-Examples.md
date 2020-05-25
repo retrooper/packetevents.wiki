@@ -1,4 +1,4 @@
-### PacketEvents 1.2 Release Examples
+### PacketEvents 1.2.2 Beta API Examples
 
 Main class example
 
@@ -51,7 +51,7 @@ public class MainExample extends JavaPlugin {
 Custom event example
 
 ```java
-import me.purplex.packetevents.packetevent.PacketEvent;
+import me.purplex.packetevents.event.PacketEvent;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -117,13 +117,13 @@ PacketListener example
 import me.purplex.packetevents.PacketEvents;
 import me.purplex.packetevents.enums.EntityUseAction;
 import me.purplex.packetevents.enums.PlayerDigType;
-import me.purplex.packetevents.packetevent.PacketEvent;
-import me.purplex.packetevents.packetevent.impl.PacketReceiveEvent;
-import me.purplex.packetevents.packetevent.impl.PacketSendEvent;
-import me.purplex.packetevents.packetevent.impl.ServerTickEvent;
-import me.purplex.packetevents.packetevent.handler.PacketHandler;
-import me.purplex.packetevents.packetevent.listener.PacketListener;
-import me.purplex.packetevents.packetevent.packet.Packet;
+import me.purplex.packetevents.event.PacketEvent;
+import me.purplex.packetevents.event.impl.PacketReceiveEvent;
+import me.purplex.packetevents.event.impl.PacketSendEvent;
+import me.purplex.packetevents.event.impl.ServerTickEvent;
+import me.purplex.packetevents.event.handler.PacketHandler;
+import me.purplex.packetevents.event.listener.PacketListener;
+import me.purplex.packetevents.packet.Packet;
 import me.purplex.packetevents.packetwrappers.in.*;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
@@ -152,6 +152,7 @@ public class TestExample implements PacketListener, Listener {
 
     /**
      * Only listen to the onPacketReceive
+     *
      * @param e
      */
     @PacketHandler
@@ -209,64 +210,71 @@ public class TestExample implements PacketListener, Listener {
 
     @PacketHandler
     public void onPacketSend(PacketSendEvent e) {
-        if(e.getPacketName().equals(Packet.Server.KEEP_ALIVE)) {
+        if (e.getPacketName().equals(Packet.Server.KEEP_ALIVE)) {
 
         }
     }
 
     @PacketHandler
     public void onCustomMove(CustomMoveEvent e) {
-
+        double distance = e.getTo().distanceSquared(e.getFrom());
     }
 
     /**
      * Another way to listen to packets
+     *
      * @param e
      */
     @PacketHandler
     public void onPacket(PacketEvent e) {
-        if(e instanceof PacketSendEvent) {
-            final PacketSendEvent p = (PacketSendEvent)e;
+        if (e instanceof PacketSendEvent) {
+            final PacketSendEvent p = (PacketSendEvent) e;
             final Player targetPlayer = p.getPlayer();
             final Object rawNMSPacket = p.getPacket();
             final long timestamp = p.getTimestamp();
-        }
-        else if(e instanceof CustomMoveEvent){
-            final CustomMoveEvent event = (CustomMoveEvent)e;
+        } else if (e instanceof CustomMoveEvent) {
+            final CustomMoveEvent event = (CustomMoveEvent) e;
             final Player player = event.getPlayer();
             final Location to = event.getTo();
             final Location from = event.getFrom();
+        } else if (e instanceof ServerTickEvent) {
+            final ServerTickEvent event = (ServerTickEvent) e;
+            final int currentTick = event.getCurrentTick();
+            //will be true once a second
+            if(event.hasOneSecondPassed()) {
+
+            }
         }
     }
 
 
     /**
      * Update the CustomMoveEvent event
+     *
      * @param e
      */
     @EventHandler
     public void onMove(PlayerMoveEvent e) {
-        CustomMoveEvent customMoveEvent = new CustomMoveEvent(e.getPlayer(),e.getTo(), e.getFrom());
+        CustomMoveEvent customMoveEvent = new CustomMoveEvent(e.getPlayer(), e.getTo(), e.getFrom());
         e.setCancelled(customMoveEvent.isCancelled());
         PacketEvents.getPacketManager().callEvent(customMoveEvent);
 
-        if(e.getTo() != customMoveEvent.getTo()) {
+        if (e.getTo() != customMoveEvent.getTo()) {
             e.setTo(customMoveEvent.getTo());
         }
-        if(e.getFrom() != customMoveEvent.getFrom()) {
+        if (e.getFrom() != customMoveEvent.getFrom()) {
             e.setFrom(customMoveEvent.getFrom());
         }
     }
 
     /**
      * Only listen to server tick (if enabled)
+     *
      * @param e
      */
     @PacketHandler
     public void onServerTick(ServerTickEvent e) {
-        if (tick++ % 20 == 0) {
-           //one second passed
-        }
+
     }
 
 }
