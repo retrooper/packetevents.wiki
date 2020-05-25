@@ -1,6 +1,6 @@
 You can either download the files, or you can use a tool like Gradle, Maven, sbt, or leiningen.
 
-###  Method 1(without maven / gradle, sbt or leiningen)
+###  Method 1(without maven, gradle, sbt, leiningen)
 
 Step 1: Open this URL in your browser.
 
