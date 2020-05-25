@@ -1,3 +1,1 @@
-Welcome to the packetevents wiki!
-
-Have a look at the PacketEvents Wiki!
+Check out the PacketEvents Setup Guide and the PacketEvents API Examples!
