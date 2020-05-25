@@ -1,6 +1,4 @@
-## 1. Downloading
-
-You can either download the files, or you can use Gradle, Maven, sbt, or leiningen.
+You can either download the files, or you can use a tool like Gradle, Maven, sbt, or leiningen.
 
 ### How to download files
 
@@ -23,3 +21,8 @@ Step 4: Drag the me folder in the shown directory into your source folder(or src
 
 Have a look at 
 http://github.com/purplexdev/packetevents/blob/master/README.md
+
+## 2. PacketEvents API examples
+
+
+
