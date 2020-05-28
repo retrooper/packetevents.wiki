@@ -1,19 +1,18 @@
-### PacketEvents 1.2.2 Beta API Examples
+### PacketEvents 1.2.5 Beta API Examples
 
+Also found in the examples package: https://github.com/purplexdev/packetevents/blob/master/src/main/java/me/purplex/packetevents/example/RegisteredListener.java
 Main class example
 
 
 ```java
 import me.purplex.packetevents.PacketEvents;
-import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class MainExample extends JavaPlugin {
     @Override
     public void onEnable() {
-        /**
-         * Should the ServerTickEvent ever get called?
-         */
+
+        //Should the ServerTickEvent ever get called?
         final boolean serverTickEventEnabled = true;
 
         /**
@@ -28,21 +27,16 @@ public class MainExample extends JavaPlugin {
         /**
          * Register TestExample's PacketListener
          */
-        PacketEvents.getPacketManager().registerListener(new TestExample());
-
-
-        /**
-         * Register TestExample's bukkit Listener
-         */
-        Bukkit.getPluginManager().registerEvents(new TestExample(), this);
+        PacketEvents.getEventManager().registerListener(new RegisteredListener());
     }
 
     @Override
     public void onDisable() {
         /**
-         * Stops server tick event task if enabled
+         * Stops server tick event task if enabled and unregister all listeners
          */
-        PacketEvents.cleanup(this);
+        PacketEvents.cleanup();
+
     }
 
 }
@@ -51,6 +45,7 @@ public class MainExample extends JavaPlugin {
 Custom event example
 
 ```java
+import me.purplex.packetevents.PacketEvents;
 import me.purplex.packetevents.event.PacketEvent;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -70,9 +65,8 @@ public class CustomMoveEvent extends PacketEvent {
         this.to = to;
         this.from = from;
         this.cancelled = false;
-
-        //IMPORTANT to initialize the timestamp variable
-        this.timestamp = (System.nanoTime() / 1000000);
+        //Timestamp is initialized automatically, so you don't need to initiate it, but you may modify it
+        //this.timestamp = PacketEvents.currentTimeMS();
     }
 
     @Override
@@ -115,16 +109,22 @@ PacketListener example
 
 ```java
 import me.purplex.packetevents.PacketEvents;
+import me.purplex.packetevents.enums.Direction;
 import me.purplex.packetevents.enums.EntityUseAction;
+import me.purplex.packetevents.enums.Hand;
 import me.purplex.packetevents.enums.PlayerDigType;
 import me.purplex.packetevents.event.PacketEvent;
-import me.purplex.packetevents.event.impl.PacketReceiveEvent;
-import me.purplex.packetevents.event.impl.PacketSendEvent;
-import me.purplex.packetevents.event.impl.ServerTickEvent;
+import me.purplex.packetevents.event.impl.*;
 import me.purplex.packetevents.event.handler.PacketHandler;
 import me.purplex.packetevents.event.listener.PacketListener;
 import me.purplex.packetevents.packet.Packet;
-import me.purplex.packetevents.packetwrappers.in.*;
+import me.purplex.packetevents.packetwrappers.in.abilities.WrappedPacketInAbilities;
+import me.purplex.packetevents.packetwrappers.in.blockdig.WrappedPacketInBlockDig;
+import me.purplex.packetevents.packetwrappers.in.chat.WrappedPacketInChat;
+import me.purplex.packetevents.packetwrappers.in.flying.WrappedPacketInFlying;
+import me.purplex.packetevents.packetwrappers.in.use_entity.WrappedPacketInUseEntity;
+import me.purplex.packetevents.packetwrappers.login.handshake.WrappedPacketLoginHandshake;
+import me.purplex.packetevents.utils.playerprotocolversion.PlayerVersionManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -133,27 +133,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 /**
- * Implementing PacketListener to listen to packets and packetevents' custom events.
+ * Implementing PacketListener to listen to packets and packetevents' custom events,
  * Implementing org.bukkit.event.Listener to listen to bukkit's events
  */
-public class TestExample implements PacketListener, Listener {
-    /**
-     * How to register a packet listener?
-     * <p>
-     * PacketEvents.getPacketManager().registerListener(new TestExample());
-     */
+public class RegisteredListener implements PacketListener, Listener {
+
 
     /**
-     * How to unregister a packet listener?
-     * PacketEvents.getPacketManager().unregisterListener(new TestExample());
-     */
-
-    private int tick;
-
-    /**
-     * Only listen to the onPacketReceive
+     * Listen to PacketReceiveEvent
      *
-     * @param e
+     * @param e PacketReceiveEvent
      */
     @PacketHandler
     public void onPacketReceive(PacketReceiveEvent e) {
@@ -162,57 +151,57 @@ public class TestExample implements PacketListener, Listener {
         //ONLY CLIENT PACKETS ALLOWED HERE!
         switch (e.getPacketName()) {
             case Packet.Client.USE_ENTITY:
-                final WrappedPacketPlayInUseEntity useEntity = new WrappedPacketPlayInUseEntity(e.getPacket());
-                final Entity entity = useEntity.entity;
-                if (useEntity.action == EntityUseAction.ATTACK) {
-                    final double dist = entity.getLocation().distanceSquared(p.getLocation());
-                    //p.sendMessage("dist: " + dist);
-                }
+                final WrappedPacketInUseEntity useEntity = new WrappedPacketInUseEntity(e.getPacket());
+                final Entity entity = useEntity.getEntity();
+                final double distance = entity.getLocation().distanceSquared(p.getLocation());
+                final Hand hand = useEntity.getHand();
+                final EntityUseAction action = useEntity.getAction();
                 break;
             case Packet.Client.ABILITIES:
-                //1.8 packet style
-                final WrappedPacketPlayInAbilities abilities = new WrappedPacketPlayInAbilities(e.getPacket());
-                final boolean a = abilities.a;
-                final boolean b = abilities.b;
-                final boolean c = abilities.c;
-                final boolean d = abilities.d;
-                final float eFloat = abilities.e;
-                final float fFloat = abilities.f;
+                final WrappedPacketInAbilities abilities = new WrappedPacketInAbilities(e.getPacket());
+                final boolean isVulnerable = abilities.isVulnerable();
+                final boolean isFlying = abilities.isFlying();
+                final boolean canFly = abilities.canFly();
+                final boolean canInstantlyBuild = abilities.canInstantlyBuild();
+                final float flySpeed = abilities.getFlySpeed();
+                final float walkSpeed = abilities.getWalkSpeed();
+                // e.getPlayer().sendMessage("walkspeed: " + walkSpeed + ", flyspeed: " + flySpeed + ", canFly: " + canFly);
                 break;
             case Packet.Client.BLOCK_DIG:
                 //Custom PlayerDigType enum
-                final WrappedPacketPlayInBlockDig blockDig = new WrappedPacketPlayInBlockDig(e.getPacket());
-                final PlayerDigType type = blockDig.digType;
+                final WrappedPacketInBlockDig blockDig = new WrappedPacketInBlockDig(e.getPacket());
+                final PlayerDigType type = blockDig.getDigType();
+                final Direction direction = blockDig.getDirection();
+
                 break;
             case Packet.Client.FLYING:
-                final WrappedPacketPlayInFlying flying = new WrappedPacketPlayInFlying(e.getPacket());
-                final float pitch = flying.pitch;
-                final float yaw = flying.yaw;
-                final boolean hasPos = flying.hasPos;
-                final boolean hasLook = flying.hasLook;
+                final WrappedPacketInFlying flying = new WrappedPacketInFlying(e.getPacket());
+                final float pitch = flying.getPitch();
+                final float yaw = flying.getYaw();
                 break;
             case Packet.Client.POSITION:
-                final WrappedPacketPlayInFlying.WrappedPacketPlayInPosition position =
-                        new WrappedPacketPlayInFlying.WrappedPacketPlayInPosition(e.getPacket());
-                final boolean isPos = position.hasPos; //true
+                final WrappedPacketInFlying.WrappedPacketInPosition position =
+                        new WrappedPacketInFlying.WrappedPacketInPosition(e.getPacket());
+                final boolean isPos = position.isPosition(); //true
                 break;
             case Packet.Client.POSITION_LOOK:
-                final WrappedPacketPlayInFlying.WrappedPacketPlayInPosition_Look position_look =
-                        new WrappedPacketPlayInFlying.WrappedPacketPlayInPosition_Look(e.getPacket());
-                final boolean isLook = position_look.hasLook; //true
+                final WrappedPacketInFlying.WrappedPacketInPosition_Look position_look =
+                        new WrappedPacketInFlying.WrappedPacketInPosition_Look(e.getPacket());
+                final boolean isLook = position_look.isLook(); //true
                 break;
             case Packet.Client.CHAT:
-                final WrappedPacketPlayInChat chat = new WrappedPacketPlayInChat(e.getPacket());
-                final String message = chat.message;
-                //System.out.println("YOU SAID: " + message);
+                final WrappedPacketInChat chat = new WrappedPacketInChat(e.getPacket());
+                final String message = chat.getMessage();
+                //e.getPlayer().sendMessage(message);
+                break;
+            //System.out.println("YOU SAID: " + message);
         }
+
     }
 
     @PacketHandler
     public void onPacketSend(PacketSendEvent e) {
-        if (e.getPacketName().equals(Packet.Server.KEEP_ALIVE)) {
 
-        }
     }
 
     @PacketHandler
@@ -220,10 +209,23 @@ public class TestExample implements PacketListener, Listener {
         double distance = e.getTo().distanceSquared(e.getFrom());
     }
 
+    @PacketHandler
+    public void onInject(PlayerInjectEvent event) {
+        //event.getPlayer().sendMessage("injected");
+
+
+        //event.setCancelled(true) is possible
+    }
+
+    @PacketHandler
+    public void onUninject(PlayerUninjectEvent e) {
+        //e.setCancelled(true); will
+    }
+
     /**
      * Another way to listen to packets
      *
-     * @param e
+     * @param e PacketEvent
      */
     @PacketHandler
     public void onPacket(PacketEvent e) {
@@ -240,24 +242,21 @@ public class TestExample implements PacketListener, Listener {
         } else if (e instanceof ServerTickEvent) {
             final ServerTickEvent event = (ServerTickEvent) e;
             final int currentTick = event.getCurrentTick();
-            //will be true once a second
-            if(event.hasOneSecondPassed()) {
-
-            }
-        }
+            // System.out.println(PacketEvents.getCurrentServerTPS() + " is tps");
+        } 
     }
 
 
     /**
-     * Update the CustomMoveEvent event
+     * Call the CustomMoveEvent event
      *
-     * @param e
+     * @param e PlayerMoveEvent
      */
     @EventHandler
     public void onMove(PlayerMoveEvent e) {
         CustomMoveEvent customMoveEvent = new CustomMoveEvent(e.getPlayer(), e.getTo(), e.getFrom());
         e.setCancelled(customMoveEvent.isCancelled());
-        PacketEvents.getPacketManager().callEvent(customMoveEvent);
+        PacketEvents.getEventManager().callEvent(customMoveEvent);
 
         if (e.getTo() != customMoveEvent.getTo()) {
             e.setTo(customMoveEvent.getTo());
@@ -270,7 +269,7 @@ public class TestExample implements PacketListener, Listener {
     /**
      * Only listen to server tick (if enabled)
      *
-     * @param e
+     * @param e ServerTickEvent
      */
     @PacketHandler
     public void onServerTick(ServerTickEvent e) {
