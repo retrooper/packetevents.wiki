@@ -1,6 +1,9 @@
 ### PacketEvents 1.2.5 Beta API Examples
 
-Also found in the examples package: https://github.com/purplexdev/packetevents/blob/master/src/main/java/me/purplex/packetevents/example/RegisteredListener.java
+Also found in the examples package: 
+
+https://github.com/purplexdev/packetevents/blob/master/src/main/java/me/purplex/packetevents/example/RegisteredListener.java
+
 Main class example
 
 
