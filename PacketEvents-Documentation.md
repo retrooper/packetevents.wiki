@@ -19,5 +19,6 @@ It is recommended to call this in your onEnable function.
 @Override
 public void onEnable() {
     PacketEvents.setup(INSTANCE, false);
-}```
+}
+```
 
