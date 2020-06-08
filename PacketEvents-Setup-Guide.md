@@ -1,8 +1,8 @@
 You can either download the files, or you can use a tool like Gradle, Maven, sbt, or leiningen.
 
-###  Method 1(without maven, gradle, sbt, leiningen)
+### Method 1 (no project manager)
 
-Step 1: Open this URL in your browser.
+Step 1: Open the GitHub Repo in your browser.
 
 ![](http://cdn.discordapp.com/attachments/639919305051603004/714520557823197277/step1.jpg)
 
@@ -14,14 +14,13 @@ Step 3: Click on the "Download ZIP button"
 
 ![](http://cdn.discordapp.com/attachments/639919305051603004/714522321552932945/step_3.PNG)
 
-Step 4: Drag the me folder in the shown directory into your source folder(or src/main/java if using maven)
+Step 4: Drag the folder in the shown directory into your source folder (or src/main/java if using Apache Maven)
 
 ![](http://cdn.discordapp.com/attachments/639919305051603004/714523928042930286/step_4.PNG)
-### How to use with Gradle, Maven, sbt and leiningen
+### How to use with a project manager
 
 ### Method 2
-Have a look at 
-http://github.com/purplexdev/packetevents/blob/master/README.md
+[Please refer to README](http://github.com/purplexdev/packetevents/blob/master/README.md)
 
 
 
