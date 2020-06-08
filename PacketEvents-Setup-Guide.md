@@ -4,19 +4,15 @@ You can either download the files, or you can use a tool like Gradle, Maven, sbt
 
 Step 1: Open the GitHub Repo in your browser.
 
-![](http://cdn.discordapp.com/attachments/639919305051603004/714520557823197277/step1.jpg)
+![Screenshot of URL bar with the URL of this repo](https://cdn.discordapp.com/attachments/649996344685232138/719630001691164862/4eGqwQSWfr.png)
 
-Step 2: Click the "Clone or download" button
+Step 2: Click on the "Download ZIP button"
 
-![](http://cdn.discordapp.com/attachments/639919305051603004/714521668118249492/step_2.PNG)
+![Screenshot of Download ZIP button](https://cdn.discordapp.com/attachments/649996344685232138/719629486089568367/iAWaJX3I7P.png)
 
-Step 3: Click on the "Download ZIP button"
+Step 3: Drag the folder in the shown directory into your source folder (or src/main/java if using Apache Maven)
 
-![](http://cdn.discordapp.com/attachments/639919305051603004/714522321552932945/step_3.PNG)
-
-Step 4: Drag the folder in the shown directory into your source folder (or src/main/java if using Apache Maven)
-
-![](http://cdn.discordapp.com/attachments/639919305051603004/714523928042930286/step_4.PNG)
+![Screenshot of folder and pa](https://cdn.discordapp.com/attachments/649996344685232138/719631002221412504/uliBFS5OaG.png)
 ### How to use with a project manager
 
 ### Method 2
