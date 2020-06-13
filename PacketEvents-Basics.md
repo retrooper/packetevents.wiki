@@ -67,7 +67,7 @@ public void onPacket(final PacketEvent event) {
    if(event instanceof PacketReceiveEvent) {
         //incoming packets here
    } else if(event instanceof PacketSendEvent) {
-
+        //outgoing packets here
    }
 }
 ```
