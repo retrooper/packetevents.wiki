@@ -59,6 +59,17 @@ public void onPacketSend(final PacketSendEvent event) {
    //listen to outgoing packets here
 }
 ```
+
+You can also listen to all packets, incoming/outgoing in one method if you'd like.
+```java
+@PacketHandler
+public void onPacket(final PacketEvent event) {
+   if(event instanceof PacketReceiveEvent) {
+        //incoming packets here
+   } else if(event instanceof PacketSendEvent) {
+
+   }
+}
 Great, now you can listen to incoming/outgoing packets! But what if we want to listen to certain packets?
 
 **--Listening to specific packets--**
