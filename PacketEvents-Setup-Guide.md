@@ -1,23 +1,29 @@
-You can either download the files, or you can use a tool like Gradle, Maven, sbt, or leiningen.
+## Project Setup Guide
 
-### Method 1 (no project manager)
+Click the button below.
 
-Step 1: Open the GitHub Repo in your browser.
+[![](https://jitpack.io/v/retrooper/packetevents.svg)](https://jitpack.io/#retrooper/packetevents)
 
-![Screenshot of URL bar with the URL of this repo](https://cdn.discordapp.com/attachments/649996344685232138/719630001691164862/4eGqwQSWfr.png)
-
-Step 2: Click on the "Download ZIP button"
-
-![Screenshot of Download ZIP button](https://cdn.discordapp.com/attachments/649996344685232138/719629486089568367/iAWaJX3I7P.png)
-
-Step 3: Drag the folder in the shown directory into your source folder (or src/main/java if using Apache Maven)
-
-![Screenshot of folder and pa](https://cdn.discordapp.com/attachments/649996344685232138/719631002221412504/uliBFS5OaG.png)
-### How to use with a project manager
-
-### Method 2
-[Please refer to README](http://github.com/purplexdev/packetevents/blob/master/README.md)
+If clicking the badge doesn't work paste this link into your browser http://jitpack.io/#retrooper/packetevents
 
 
+You should now have been redirected to a new page. The page should look like this:
+
+![](https://cdn.discordapp.com/attachments/649996344685232138/721325336012521492/pic1.jpg)
+
+Scroll down and select a project manager you want to use this API with.
+I currently have maven selected.
+
+![](https://cdn.discordapp.com/attachments/649996344685232138/721326218229841930/pic2.jpg)
+
+Scroll back up and select a version of PacketEvents(I recommend the latest version that appears for you)
+
+Click on "Get it"
+
+![](https://cdn.discordapp.com/attachments/649996344685232138/721334382299709549/pic3.jpg)
+
+Now copy the repository and the dependency
+
+![](https://cdn.discordapp.com/attachments/649996344685232138/721338440045690970/pic4.jpg)
 
 
