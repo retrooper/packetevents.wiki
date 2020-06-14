@@ -1,4 +1,6 @@
-### Learning PacketEvents API (1.3 version)
+### Learning PacketEvents API (1.3.0 version)
+
+Documentation by[@GladUrBad](https://github.com/gladurbad)
 
 **--How to start using PacketEvents in your Spigot plugin--**
 
