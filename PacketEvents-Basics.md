@@ -93,7 +93,7 @@ _ALL packets listened to from PacketReceiveEvent will stem from Packet.Client.Pa
 
 Great, now you can listen to specific packets! But what if you want to get the information from those packets? Wrappers!
 
-**--Using Wrapper Packets to obtain information--**
+**--Using Packet Wrappers to obtain information--**
 
 Going back to our PacketHandler class, we made the methods to listen to incoming/outgoing packets, and even specific ones. But we need to obtain information from them too sometimes. You can use the packet wrappers to save you the inconvenience of having to do reflections for each packet. PacketEvents saves you the time by having convenient packet wrappers.
 
