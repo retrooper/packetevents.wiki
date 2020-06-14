@@ -1,6 +1,6 @@
 ### Learning PacketEvents API (1.3.0 version)
 
-Documentation by[@GladUrBad](https://github.com/gladurbad)
+Documentation by [@GladUrBad](https://github.com/gladurbad)
 
 Check out an [Example Project with PacketEvents using *Maven*](https://github.com/retrooper/packetevents-example)
 
@@ -8,7 +8,7 @@ Check out an [Example Project with PacketEvents using *Maven*](https://github.co
 
 (This specific page of documentation covering the basics of using PacketEvents was written by GladUrBad.)
 
-_These documents written by GladUrBad are unfinished as of June 6th, 2020, and are subject to change at any time._
+_These documents written by GladUrBad are unfinished as of June 13th, 2020, and are subject to change at any time._
 
 **--Starting/Stopping PacketEvents in your Main class--**
 
