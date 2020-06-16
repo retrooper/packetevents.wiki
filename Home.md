@@ -1,1 +1,1 @@
-Check out the PacketEvents Setup Guide and the PacketEvents API Examples!
+Check out the PacketEvents Setup Guide and the PacketEvents Basics 
