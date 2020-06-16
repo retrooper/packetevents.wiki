@@ -130,7 +130,7 @@ The packet wrapper needs to know the player you are going to send the packet to.
 
 Next, we can send the packet like so.
 ```java
-PacketEvents.sendPacket(/*player here, packet here*/);
+PacketEvents.sendPacket(/*player here, wrapper here*/);
 ```
 
 Great! You now know how to send packets to players!
