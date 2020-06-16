@@ -4,7 +4,7 @@ Documentation by [@GladUrBad](https://github.com/gladurbad)
 
 Check out an [Example Project with PacketEvents using *Maven*](https://github.com/retrooper/packetevents-example)
 
-**--How to start using PacketEvents in your Spigot plugin--**
+Learn PacketEvents' basics
 
 (This specific page of documentation covering the basics of using PacketEvents was written by GladUrBad.)
 
