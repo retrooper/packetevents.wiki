@@ -11,8 +11,8 @@ You should now have been redirected to a new page. The page should look like thi
 
 ![](https://cdn.discordapp.com/attachments/649996344685232138/721325336012521492/pic1.jpg)
 
-Scroll down and select a project manager you want to use this API with.
-I currently have maven selected.
+Scroll down and select either maven, gradle, sbt, or leiningen. Choose what you want to use this API with.
+I selected maven selected.
 
 ![](https://cdn.discordapp.com/attachments/649996344685232138/721326218229841930/pic2.jpg)
 
