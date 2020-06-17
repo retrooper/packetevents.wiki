@@ -4,9 +4,7 @@ Documentation by [@GladUrBad](https://github.com/gladurbad)
 
 Check out an [Example Project with PacketEvents using *Maven*](https://github.com/retrooper/packetevents-example)
 
-Learn PacketEvents' basics
-
-(This specific page of documentation covering the basics of using PacketEvents was written by GladUrBad.)
+### Learn PacketEvents' basics
 
 _These documents written by GladUrBad are unfinished as of June 13th, 2020, and are subject to change at any time._
 
