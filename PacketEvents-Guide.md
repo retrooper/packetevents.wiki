@@ -1,8 +1,8 @@
-### Learning PacketEvents API (1.3.0 version)
+### Learning PacketEvents API Guide (1.3.5 version)
 
 Documentation by [@GladUrBad](https://github.com/gladurbad)
 
-Check out an [Example Project with PacketEvents using *Maven*](https://github.com/retrooper/packetevents-example)
+Check out an [Example Project using PacketEvents with *Maven*](https://github.com/retrooper/packetevents-example)
 
 ### Learn PacketEvents' basics
 
@@ -50,26 +50,29 @@ Great, now you can listen to incoming/outgoing packets! Now, we can make methods
 My method will be called onPacketReceive.
 ```java
 @PacketHandler
-public void onPacketReceive(final PacketReceiveEvent event) { /
+public void onPacketReceive(PacketReceiveEvent event) { /
      //listen to incoming packets here
 }
 ```
 Next, create another method to listen to outgoing packets.
 ```java
 @PacketHandler
-public void onPacketSend(final PacketSendEvent event) {
+public void onPacketSend(PacketSendEvent event) {
    //listen to outgoing packets here
 }
 ```
 
-You can also listen to all packets, incoming/outgoing in one method if you'd like.
+You can also listen to all packets, including incoming/outgoing in one method if you'd like.
 ```java
 @PacketHandler
-public void onPacket(final PacketEvent event) {
+public void onPacket(PacketEvent event) {
    if(event instanceof PacketReceiveEvent) {
         //incoming packets here
    } else if(event instanceof PacketSendEvent) {
         //outgoing packets here
+   }
+   else if(event instanceof PlayerInjectEvent) {
+        //inject player event
    }
 }
 ```
@@ -81,17 +84,19 @@ In our methods we made earlier in out PacketHandler class, we can listen to all 
 
 In your onPacketReceive method, you can check if the packet from the PacketReceiveEvent is a specific packet, by adding the following if statement:
 ```java
-if(e.getPacketName().equalsIgnoreCase(Packet.Client.//packet here)) {
+if(e.getPacketName().equals(PacketType.Client.//packet here)) {
 }
 ```
 
 In your onPacketSend method, you can check if the packet from the PacketSendEvent is a specific packet, by adding the following if statement:
 ```java
-if(e.getPacketName().equalsIgnoreCase(Packet.Server.//packet here)) {
+if(e.getPacketName().equals(PacketType.Server.//packet here)) {
 }
 ```
 
-_ALL packets listened to from PacketReceiveEvent will stem from Packet.Client.PacketName. All incoming packets are listened to using Packet.Server.PacketName._
+ALL incoming packets will stem from PacketType.Client.NAME
+
+All outgoing packets will stem from Packet.Server.NAME
 
 Great, now you can listen to specific packets! But what if you want to get the information from those packets? Wrappers!
 
@@ -105,15 +110,32 @@ This packet is sent when the player clicks on an entity.
 
 First, make sure you are listening in the right method. As you can see, the use entity packet is sent from the client, not the server. That is why it starts with Packet.Client.. Therefore, we will have to put it in our onPacketReceive method.
 ```java
-@PacketListener
-public void onPacketReceive(final PacketReceiveEvent event) {
-    if(event.getPacketName.equalsIgnoreCase(Packet.Client.USE_ENTITY)) { //check if the packet from the event is the packet you want to listen to.
-      WrappedPacketInUseEntity packet = new WrappedPacketInUseEntity(e.getPacket()); //creating the packet wrapper from the packet.
-      Entity packetEntity = packet.getEntity(); //getting information from packet
-      int id = packet.getEntityId();
+@PacketHandler
+public void onPacketReceive(PacketReceiveEvent event) {
+    if(event.getPacketName.equals(PacketType.Client.USE_ENTITY)) { //check if the packet from the event is the packet you want to listen to.
+      WrappedPacketInUseEntity packet = new WrappedPacketInUseEntity(e.getPacket()); //creating the wrapper
+      Entity entity = packet.getEntity(); //getting data from packet
+      int entityID = packet.getEntityId();
+      EntityUseAction action = packet.getAction();
+      if(action == EntityUseAction.ATTACK) {
+         //do something
+      }
     }
 }  
 ```
+You can use the PacketType.Util.* to compare a few often used packets.
+It is recommended to use PacketType.Util whenver possible, it is faster than comparing packet names!
+
+```java
+@PacketHandler
+public void onReceiveEvent(PacketReceiveEvent e){
+     if(PacketType.Util.isInstanceOfUseEntity(e.getNMSPacket())) {
+         WrappedPacketInUseEntity useEntityWrapper = new WrappedPacketInUseEntity(e.getNMSPacket());
+         //do something
+     }
+}
+```
+
 Great! Now you know how to retrieve information safely and conveniently using PacketEvents' packet wrappers. You can apply this same concept to the server packets. But what if you want to send packets to a player? PacketEvents makes it easy.
 
 **--Sending Packets to players--**
@@ -122,14 +144,24 @@ You can choose to send packets to players whenever you please. You can call it i
 
 First, you want to make a packet wrapper for the packet you would like to send. Since I want to make the players arm swing, I have to send the WrappedPacketOutAnimation packet. I have to make it like so:
 ```java
-WrappedPacketOutAnimation packet = new WrappedPacketOutAnimation(/*player here*/, EntityAnimationType.SWING_MAIN_ARM);
+WrappedPacketOutAnimation packet = new WrappedPacketOutAnimation(PLAYER, EntityAnimationType.SWING_MAIN_ARM);
 ```
 The packet wrapper needs to know the player you are going to send the packet to. For WrappedPacketOutAnimation, it also needs to know what EntityAnimationType you want to send, so I am sending EntityAnimationType.SWING_MAIN_ARM. What this code does essentially, is make the specified player swing their main arm.
 
+You can also send Abilities packets.
+```java
+WrappedPacketOutAbilities abilities = new WrappedPacketOutAbilities(VULNERABLE, IS_FLYING, ALLOW_FLIGHT, CAN_BUILD_INSTANTLY, FLY_SPEED, WALK_SPEED);
+```
+
+You can also send update health packets.
+```java
+WrappedPacketOutUpdateHealth updateHealth = new WrappedPacketOutUpdateHealth(HEALTH, FOOD, FOOD_SATURATION);
+```
 Next, we can send the packet like so.
 ```java
-PacketEvents.sendPacket(/*player here, wrapper here*/);
+PacketEvents.sendPacket(PLAYER, SENDABLE_WRAPPER); //wrappers that implement Sendable
 ```
+
 
 Great! You now know how to send packets to players!
 
