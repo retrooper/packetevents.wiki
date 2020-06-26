@@ -1,4 +1,4 @@
-## Project Setup Guide
+## Project Setting Up Guide
 
 Click the button below.
 
