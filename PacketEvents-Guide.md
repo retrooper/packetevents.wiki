@@ -1,4 +1,4 @@
-### Learning PacketEvents API Guide (1.3.5 version)
+### Learning PacketEvents API Guide (1.3.5.3 version)
 
 Guide started by [@GladUrBad](https://github.com/gladurbad), maintained and updated by [retrooper](https://github.com/retrooper)
 
