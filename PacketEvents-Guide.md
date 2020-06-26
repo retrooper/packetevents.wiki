@@ -1,6 +1,6 @@
 ### Learning PacketEvents API Guide (1.3.5.3 version)
 
-Guide started by [@GladUrBad](https://github.com/gladurbad), maintained and updated by [retrooper](https://github.com/retrooper)
+Guide started by [@GladUrBad](https://github.com/gladurbad), maintained and updated by [@retrooper](https://github.com/retrooper)
 
 Check out an [Example Project using PacketEvents with *Maven*](https://github.com/retrooper/packetevents-example)
 
