@@ -80,7 +80,7 @@ Great, now you can listen to incoming/outgoing packets! But what if we want to l
 
 **--Listening to specific packets--**
 
-In our methods we made earlier in out PacketHandler class, we can listen to all incoming and outgoing packets. What if you want to listen to specific packets? Here's how:
+In our methods we made earlier in our Packet Listening class, we can listen to all incoming and outgoing packets. What if you want to listen to specific packets? Here's how:
 
 In your onPacketReceive method, you can check if the packet from the PacketReceiveEvent is a specific packet, by adding the following if statement:
 ```java
@@ -102,7 +102,7 @@ Great, now you can listen to specific packets! But what if you want to get the i
 
 **--Using Packet Wrappers to obtain information--**
 
-Going back to our PacketHandler class, we made the methods to listen to incoming/outgoing packets, and even specific ones. But we need to obtain information from them too sometimes. You can use the packet wrappers to save you the inconvenience of having to do reflections for each packet. PacketEvents saves you the time by having convenient packet wrappers.
+Going back to our Packet Listening class, we made the methods to listen to incoming/outgoing packets, and even specific ones. But we need to obtain information from them too sometimes. You can use the packet wrappers to save you the inconvenience of having to use reflection for each packet. PacketEvents saves you the time by having convenient packet wrappers.
 
 But how do we use them?
 First, choose a packet you want to get information from. For this example, we will listen to the Packet.Client.USE_ENTITY.
