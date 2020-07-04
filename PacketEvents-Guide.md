@@ -110,13 +110,13 @@ In our methods we made earlier in our Packet Listening class, we can listen to a
 
 In your onPacketReceive method, you can check if the packet from the PacketReceiveEvent is a specific packet, by adding the following if statement:
 ```java
-if(e.getPacketId() == PacketType.Client.//packet here) {
+if(e.getPacketId() == PacketType.Client./** packet here/ ) {
 }
 ```
 
 In your onPacketSend method, you can check if the packet from the PacketSendEvent is a specific packet, by adding the following if statement:
 ```java
-if(e.getPacketId() == PacketType.Server.//packet here) {
+if(e.getPacketId() == PacketType.Server./** packet here*/ ) {
 }
 ```
 
