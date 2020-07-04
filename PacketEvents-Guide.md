@@ -1,4 +1,4 @@
-### Learning PacketEvents API Guide (1.3.5.3 version)
+### Learning PacketEvents API Guide (1.4 version)
 
 Guide started by [@GladUrBad](https://github.com/gladurbad), maintained and updated by [@retrooper](https://github.com/retrooper)
 
@@ -6,9 +6,10 @@ Check out an [Example Project using PacketEvents with *Maven*](https://github.co
 
 ### Learn PacketEvents' basics
 
-_These documents written by GladUrBad are unfinished as of June 13th, 2020, and are subject to change at any time._
+**--Loading, Starting and Stopping PacketEvents in your Main class--**
 
-**--Starting/Stopping PacketEvents in your Main class--**
+The packetevents API needs to be loaded, then started when your plugin enables, then should be stopped when you plugin disables.
+
 
 Example:
 ```java
@@ -18,22 +19,36 @@ Once you are in your main class, you need to add some code into your onEnable me
 ```java
 @Override
 public void onEnable() {
-     //we will add code in here
+     //we will add some code in here
 }
 ```
 
-Add this line of code.
+Add these lines of code.
 ```java
+PacketEvents.load();
 PacketEvents.start(this);
 ```
-What this will do is start PacketEvents on your plugin. You must add this line in your onEnable method before anything else related to PacketEvents. Otherwise, your plugin will not work correctly.
+What this will do is load and then start PacketEvents on your plugin.
 
+PacketEvents can also be loaded in Bukkit’s onLoad() function in your main class, it is actually recommended to rather use that for loading, and use the onEnable function for starting packetevents.
+
+```java
+@Override
+public void onLoad() {
+   PacketEvents.load();
+}
+
+@Override
+public void onEnable() {
+    PacketEvents.start(this);
+}
+```
 In your onDisable method, add this line of code.
 ```java
 PacketEvents.stop();
 ```
 
-**--Creating PacketListener classes--**
+**--Creating PacketListener with PacketEvents--**
 
 When you want to listen to packets, you will need to do the following:
 
@@ -45,9 +60,18 @@ Next, implement PacketListener.
 ```java
 public class MyPacketHandler implements PacketListener {
 ```
+You need to register your PacketListener to let PacketEvents know, that your listener exists.
+To register a packet listener, use this line of code.
+```java
+PacketEvents.getAPI().getEventManager().registerListener(LISTENER);
+```
+Replace LISTENER with an instance to your packet listener.
+Listening to packets won’t work if you don’t register!
 
-Great, now you can listen to incoming/outgoing packets! Now, we can make methods to listen for incoming packets, and another one to listen to outgoing packets. Create a method for receiving packets named whatever you want in the following fashion. 
-My method will be called onPacketReceive.
+Great, you almost know how to listen to incoming/outgoing packets! Now, let’s make methods to listen to incoming packets, and another method to listen to outgoing packets. 
+Create a method for receiving packets named whatever you want in the following fashion. 
+
+The method in this example will be called "onPacketReceive".
 ```java
 @PacketHandler
 public void onPacketReceive(PacketReceiveEvent event) { /
@@ -62,7 +86,7 @@ public void onPacketSend(PacketSendEvent event) {
 }
 ```
 
-You can also listen to all packets, including incoming/outgoing in one method if you'd like.
+You can also listen to both, including incoming/outgoing in one method if you'd like.
 ```java
 @PacketHandler
 public void onPacket(PacketEvent event) {
@@ -72,11 +96,13 @@ public void onPacket(PacketEvent event) {
         //outgoing packets here
    }
    else if(event instanceof PlayerInjectEvent) {
-        //inject player event
+        /**
+        custom event called when the player is injected
+       */
    }
 }
 ```
-Great, now you can listen to incoming/outgoing packets! But what if we want to listen to certain packets?
+Great, you are now listening to all incoming/outgoing packets! But what if we only want to listen to a certain packet?
 
 **--Listening to specific packets--**
 
@@ -84,13 +110,13 @@ In our methods we made earlier in our Packet Listening class, we can listen to a
 
 In your onPacketReceive method, you can check if the packet from the PacketReceiveEvent is a specific packet, by adding the following if statement:
 ```java
-if(e.getPacketName().equals(PacketType.Client.//packet here)) {
+if(e.getPacketId() == PacketType.Client.//packet here) {
 }
 ```
 
 In your onPacketSend method, you can check if the packet from the PacketSendEvent is a specific packet, by adding the following if statement:
 ```java
-if(e.getPacketName().equals(PacketType.Server.//packet here)) {
+if(e.getPacketId() == PacketType.Server.//packet here) {
 }
 ```
 
@@ -106,14 +132,14 @@ Going back to our Packet Listening class, we made the methods to listen to incom
 
 But how do we use them?
 First, choose a packet you want to get information from. For this example, we will listen to the Packet.Client.USE_ENTITY.
-This packet is sent when the player clicks on an entity.
+This packet is sent when the player interacts with an entity.
 
 First, make sure you are listening in the right method. As you can see, the use entity packet is sent from the client, not the server. That is why it starts with Packet.Client.. Therefore, we will have to put it in our onPacketReceive method.
 ```java
 @PacketHandler
 public void onPacketReceive(PacketReceiveEvent event) {
-    if(event.getPacketName.equals(PacketType.Client.USE_ENTITY)) { //check if the packet from the event is the packet you want to listen to.
-      WrappedPacketInUseEntity packet = new WrappedPacketInUseEntity(e.getPacket()); //creating the wrapper
+    if(event.getPacketId() == PacketType.Client.USE_ENTITY) { /** check if the packet from the event is the packet you want to listen to.*/
+      WrappedPacketInUseEntity packet = new WrappedPacketInUseEntity(e.getNMSPacket()); //creating the wrapper
       Entity entity = packet.getEntity(); //getting data from packet
       int entityID = packet.getEntityId();
       EntityUseAction action = packet.getAction();
@@ -123,19 +149,6 @@ public void onPacketReceive(PacketReceiveEvent event) {
     }
 }  
 ```
-You can use the PacketType.Util.* to compare a few often used packets.
-It is recommended to use PacketType.Util whenver possible, it is faster than comparing packet names!
-
-```java
-@PacketHandler
-public void onReceiveEvent(PacketReceiveEvent e){
-     if(PacketType.Util.isInstanceOfUseEntity(e.getNMSPacket())) {
-         WrappedPacketInUseEntity useEntityWrapper = new WrappedPacketInUseEntity(e.getNMSPacket());
-         //do something
-     }
-}
-```
-
 Great! Now you know how to retrieve information safely and conveniently using PacketEvents' packet wrappers. You can apply this same concept to the server packets. But what if you want to send packets to a player? PacketEvents makes it easy.
 
 **--Sending Packets to players--**
@@ -150,16 +163,16 @@ The packet wrapper needs to know the player you are going to send the packet to.
 
 You can also send Abilities packets.
 ```java
-WrappedPacketOutAbilities abilities = new WrappedPacketOutAbilities(VULNERABLE, IS_FLYING, ALLOW_FLIGHT, CAN_BUILD_INSTANTLY, FLY_SPEED, WALK_SPEED);
+WrappedPacketOutAbilities abilities = new WrappedPacketOutAbilities(IS_VULNERABLE, IS_FLYING, ALLOW_FLIGHT, CAN_BUILD_INSTANTLY, FLY_SPEED, WALK_SPEED);
 ```
 
 You can also send update health packets.
 ```java
 WrappedPacketOutUpdateHealth updateHealth = new WrappedPacketOutUpdateHealth(HEALTH, FOOD, FOOD_SATURATION);
 ```
-Next, we can send the packet like so.
+Next, we can send the packet.
 ```java
-PacketEvents.sendPacket(PLAYER, SENDABLE_WRAPPER); //wrappers that implement Sendable
+PacketEvents.sendPacket(PLAYER, SENDABLE_WRAPPER); /** must be a server side wrapper */
 ```
 
 
