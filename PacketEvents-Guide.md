@@ -1,4 +1,4 @@
-### Learning PacketEvents API Guide (1.4 version)
+### Learning PacketEvents API Guide (1.5.3 version)
 
 Guide started by [@GladUrBad](https://github.com/gladurbad), maintained and updated by [@retrooper](https://github.com/retrooper)
 
@@ -172,7 +172,7 @@ WrappedPacketOutUpdateHealth updateHealth = new WrappedPacketOutUpdateHealth(HEA
 ```
 Next, we can send the packet.
 ```java
-PacketEvents.sendPacket(PLAYER, SENDABLE_WRAPPER); /** must be a server side wrapper */
+PacketEvents.getAPI().getPlayerUtils().sendPacket(PLAYER, SENDABLE_WRAPPER); /** must be a server side wrapper */
 ```
 
 
