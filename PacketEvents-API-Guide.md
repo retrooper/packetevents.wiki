@@ -6,7 +6,7 @@
 
 ### Getting started
 
-PacketEvents has no registered main class.(except JAR built one on SpigotMC)
+PacketEvents has no registered main class.(except build on SpigotMC)
 Therefore you must pass in your main class to PacketEvents so it can register a few Bukkit events and setups a few things.
 PacketEvents must also be stopped on reloads/shutdowns/restarts.
 
