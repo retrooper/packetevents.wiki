@@ -11,3 +11,12 @@ Therefore you must pass in your main class to PacketEvents so it can register a 
 PacketEvents must also be stopped on reloads/shutdowns/restarts.
 
 ##### How do we start and stop PacketEvents?
+
+Starting PacketEvents
+```java
+PacketEvents.start(JAVAPLUGIN_INSTANCE);
+```
+Stopping PacketEvents
+```java
+PacketEvents.stop();
+```
