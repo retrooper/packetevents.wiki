@@ -64,12 +64,12 @@ Current Settings:
 * Default server version(default=1.7.10,recommended=1.7.10)
 * Auto resolve client protocol version(default=false, recommended=true)
 
-‘What is the async player injection setting?’
+`What is the async player injection setting?`
 The async player injection setting declares if players should be injected synchronously or asynchronously.
 Having this on can improve performance, especially when lots of players try joining your server at once.
 **Why is it off by default then?**
 Having this setting on does sacrifice RELOAD support, reloading will flood your console with errors.
 
-‘What is async player uninjection?’
+`What is async player uninjection?`
 The async player uninjection setting declares if players should be uninjected synchronously or asynchronously.
 Having this off can cause performance issues at above ~30 players.
