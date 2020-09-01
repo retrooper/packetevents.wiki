@@ -1,5 +1,7 @@
 ## Project Setting Up Guide
 
+#### Using a dependency manager
+
 Click the button below.
 
 [![](https://jitpack.io/v/retrooper/packetevents.svg)](https://jitpack.io/#retrooper/packetevents)
@@ -26,4 +28,8 @@ Now copy the repository and the dependency
 
 ![](https://cdn.discordapp.com/attachments/649996344685232138/721338440045690970/pic4.jpg)
 
+#### Using the JAR on SpigotMC
 
+Just download the latest release .jar file from SpigotMC.
+
+https://www.spigotmc.org/resources/packetevents-api.80279/
