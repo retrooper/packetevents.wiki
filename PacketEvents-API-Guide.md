@@ -68,7 +68,7 @@ Current Settings:
 The async player injection setting declares if players should be injected synchronously or asynchronously.
 Having this on can improve performance, especially when lots of players try joining your server at once.
 **Why is it off by default then?**
-Having this setting on does sacrifice RELOAD support, reloading will flood your console with errors.
+Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
 
 `What is async player uninjection?`
 The async player uninjection setting declares if players should be uninjected synchronously or asynchronously.
