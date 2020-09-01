@@ -10,13 +10,44 @@ PacketEvents has no main registered main class.(except JAR built one on SpigotMC
 Therefore you must pass in your main class to PacketEvents so it can register a few Bukkit events and setups a few things.
 PacketEvents must also be stopped on reloads/shutdowns/restarts.
 
-##### How do we start and stop PacketEvents?
+##### Initializing and stop PacketEvents?
 
-Starting PacketEvents
+Initializing PacketEvents
 ```java
 PacketEvents.start(JAVAPLUGIN_INSTANCE);
 ```
 Stopping PacketEvents
 ```java
 PacketEvents.stop();
+```
+
+When initializing PacketEvents, PacketEvents needs to do some loading.
+Calling the start function does load automatically for you if you haven’t, but I recommend doing it yourself.
+
+```java
+PacketEvents.load();
+```
+
+You be wondering where these functions are supposed to be called? 
+
+It is recommended to call the load function when your plugin starts to load.
+Call the start function when your plugin enables.
+Call the stop function when your plugin disables.
+
+Example:
+```java
+class MainClass extends JavaPlugin {
+    public void onLoad() {
+        PacketEvents.load();
+    }
+
+    public void onEnable() {
+        PacketEvents.start(this);
+    }
+
+    public void onDisable() {
+        PacketEvents.stop();
+    }
+
+}
 ```
