@@ -73,3 +73,4 @@ Having this setting on does sacrifice RELOAD support, reloading could flood your
 `What is async player uninjection?`
 The async player uninjection setting declares if players should be uninjected synchronously or asynchronously.
 Having this off can cause performance issues at above ~30 players.
+**Why is it off by default then?** Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
