@@ -28,7 +28,7 @@ Now copy the repository and the dependency
 
 ![](https://cdn.discordapp.com/attachments/649996344685232138/721338440045690970/pic4.jpg)
 
-#### Using the JAR on SpigotMC
+#### Using the JAR (No dependency manager)
 
 Just download the latest release .jar file from SpigotMC.
 
