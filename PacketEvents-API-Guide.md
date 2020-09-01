@@ -36,7 +36,8 @@ Call the stop function when your plugin disables.
 
 Example:
 ```java
-public class MainClass extends JavaPlugin {
+public class MainClass extends JavaPlugin 
+{
     public void onLoad() {
         PacketEvents.load();
     }
@@ -50,3 +51,14 @@ public class MainClass extends JavaPlugin {
     }
 }
 ```
+
+### Configuring PacketEvents’ settings
+
+PacketEvents is not a plugin, it is an API mainly intended to be shaded in your plugin.
+PacketEvents lets you configure some settings inside the API, we don’t have a config, we store your settings in memory.
+You need to specify your settings before initializing PacketEvents.
+
+Current Settings:
+* Async player injection(default=false, recommended=true)
+* Async player uninjection(default=false, recommended=true)
+* 
