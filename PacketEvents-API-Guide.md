@@ -4,13 +4,13 @@
 * PacketEvents API should be forwards and backwards compatible between patch updates (MAJOR, MINOR, PATCH) {1.x.y}
 * This guide doesn’t teach you how to install or include the API, a separate guide was made for that: https://github.com/retrooper/packetevents/wiki/PacketEvents-Dependency-Setup-Guide
 
-### Getting started
+## Getting started
 
 PacketEvents has no registered main class.(except build on SpigotMC)
 Therefore you must pass in your main class to PacketEvents so it can register a few Bukkit events and setups a few things.
 PacketEvents must also be stopped on reloads/shutdowns/restarts.
 
-##### Initializing and stopping PacketEvents
+### Initializing and stopping PacketEvents
 
 How to initialize PacketEvents
 ```java
