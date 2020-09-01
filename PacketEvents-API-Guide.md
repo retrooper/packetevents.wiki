@@ -36,7 +36,7 @@ Call the stop function when your plugin disables.
 
 Example:
 ```java
-class MainClass extends JavaPlugin {
+public class MainClass extends JavaPlugin {
     public void onLoad() {
         PacketEvents.load();
     }
@@ -48,6 +48,5 @@ class MainClass extends JavaPlugin {
     public void onDisable() {
         PacketEvents.stop();
     }
-
 }
 ```
