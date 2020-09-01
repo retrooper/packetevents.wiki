@@ -1,4 +1,4 @@
-## Project Setting Up Guide
+## PacketEvents Dependency Setup Guide
 
 #### Using a dependency manager
 
