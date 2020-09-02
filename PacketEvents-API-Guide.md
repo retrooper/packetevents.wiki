@@ -64,43 +64,43 @@ Current Settings:
 * Default server version(default=1.7.10,recommended=1.7.10)
 * Auto resolve client protocol version(default=false, recommended=true)
 
-`What is the async player injection setting?`
+**What is the async player injection setting?**
 
 The async player injection setting declares if players should be injected synchronously or asynchronously.
 Having this on can improve performance, especially when lots of players try joining your server at once.
 
-**Why is it off by default then?**
+`Why is it off by default?`
 
 Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
 
-`What is the async player uninjection setting?`
+**What is the async player uninjection setting?**
 
 The async player uninjection setting declares if players should be uninjected synchronously or asynchronously.
 Having this off might cause performance issues at ~50 players or more.
 
-**Why is it off by default then?** 
+`Why is it off by default?` 
 
 Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
 
-`What is the default version setting?`
+**What is the default version setting?**
 
 The default version setting is needed if PacketEvents fails to detect your server version.
 PacketEvents will set the server version to the version you pass in ONLY if it fails to detect the server version.
 
-**Why is it set to 1.7.10 by default?**
+`Why is it set to 1.7.10 by default?`
 
 Most 1.7.10 spigot forks don’t let PacketEvents even detect the server version.
 This issue mostly occurs on 1.7.10 spigot forks.
 This doesn’t mean we support all these 1.7.10 spigot forks, but this feature could help us to support a few more spigot forks.
 
-`What is the auto resolve client protocol version setting?`
+**What is the auto resolve client protocol version setting?**
 
 The auto resolve client protocol version setting is only useful if you are trying to detect client versions.
 At the moment, PacketEvents can only detect your client version if you have ProtocolLib, ViaVersion, or ProtocolSupport available.
 If none of these are available, PacketEvents will fail to detect your server version.
 So you can use this setting to let PacketEvents assume the client version is the same as the server version.
 
-**Why is this set to false by default?**
+`Why is this set to false by default?`
 
 Because not all people supporting multiple client versions use either ViaVersion or ProtocolSupport.
 This would cause issues if someone had a custom made plugin to support multiple client versions.
