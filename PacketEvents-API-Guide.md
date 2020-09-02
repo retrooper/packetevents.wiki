@@ -65,20 +65,30 @@ Current Settings:
 * Auto resolve client protocol version(default=false, recommended=true)
 
 `What is the async player injection setting?`
+
 The async player injection setting declares if players should be injected synchronously or asynchronously.
 Having this on can improve performance, especially when lots of players try joining your server at once.
+
 **Why is it off by default then?**
+
 Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
 
 `What is the async player uninjection setting?`
+
 The async player uninjection setting declares if players should be uninjected synchronously or asynchronously.
 Having this off might cause performance issues at ~50 players or more.
-**Why is it off by default then?** Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
+
+**Why is it off by default then?** 
+
+Having this setting on does sacrifice RELOAD support, reloading could flood your console with errors.
 
 `What is the default version setting?`
+
 The default version setting is needed if PacketEvents fails to detect your server version.
 PacketEvents will set the server version to the version you pass in ONLY if it fails to detect the server version.
+
 **Why is it set to 1.7.10 by default?**
+
 Most 1.7.10 spigot forks don’t let PacketEvents even detect the server version.
 This issue mostly occurs on 1.7.10 spigot forks.
 This doesn’t mean we support all these 1.7.10 spigot forks, but this feature could help us to support a few more spigot forks.
