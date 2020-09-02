@@ -28,7 +28,7 @@ Calling the start function does load automatically for you if you haven’t, but
 PacketEvents.load();
 ```
 
-You be wondering where these functions are supposed to be called? 
+You may be wondering where these functions are supposed to be called? 
 
 It is recommended to call the load function when your plugin starts to load.
 Call the start function when your plugin enables.
