@@ -118,7 +118,7 @@ public class Main extends JavaPlugin
         PacketEvents.getSettings().setInjectAsync(true);
         PacketEvents.getSettings().setUninjectAsync(true);
 
-       PacketEvents.getSettings().setDefaultServerVersion(ServerVersion.v_1_7_10);
+        PacketEvents.getSettings().setDefaultServerVersion(ServerVersion.v_1_7_10);
 
         PacketEvents.getSettings(). setDoAutoResolveClientProtocolVersion(true);
 
