@@ -36,7 +36,7 @@ Call the stop function when your plugin disables.
 
 Example:
 ```java
-public class MainClass extends JavaPlugin 
+public class Main extends JavaPlugin 
 {
     public void onLoad() {
         PacketEvents.load();
@@ -104,3 +104,30 @@ So you can use this setting to let PacketEvents assume the client version is the
 
 Because not all people supporting multiple client versions use either ViaVersion or ProtocolSupport.
 This would cause issues if someone had a custom made plugin to support multiple client versions.
+
+### PacketEvents example with settings
+
+```java
+public class Main extends JavaPlugin 
+{
+    public void onLoad() {
+        PacketEvents.load();
+    }
+
+    public void onEnable() {
+        PacketEvents.getSettings().setInjectAsync(true);
+        PacketEvents.getSettings().setUninjectAsync(true);
+
+       PacketEvents.getSettings().setDefaultServerVersion(ServerVersion.v_1_7_10);
+
+        PacketEvents.getSettings(). setDoAutoResolveClientProtocolVersion(true);
+
+        PacketEvents.start(this);
+    }
+
+    public void onDisable() {
+        PacketEvents.stop();
+    }
+}
+```
+
