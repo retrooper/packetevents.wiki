@@ -146,7 +146,7 @@ public class PacketProcessor implements PacketListener
 }
 ```
 
-Here is how to register a packet listener.
+Here is how to register the packet listener.
 
 ```java
 public class Main extends JavaPlugin
