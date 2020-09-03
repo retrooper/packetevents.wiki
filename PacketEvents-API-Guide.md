@@ -226,7 +226,6 @@ public class PacketProcessor implements PacketListener
 
 
 PacketEvents has a few other inbuilt packets.
-In-built  packets:
 
 * **PacketReceiveEvent** Each time the server receives a packet from the client.
 
