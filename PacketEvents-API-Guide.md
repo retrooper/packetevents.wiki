@@ -183,22 +183,44 @@ public class PacketProcessor implements PacketListener
 
 Now the onReceive method will be called each time the server receives a packet from the client.
 
+PacketEvents has an efficient system of determining what exact packet was sent.
+A few other APIs might use string name comparison, PacketEvents does support that, although it isn’t recommended as PacketEvents has a Packet ID system.
+The PacketReceiveEvent has a byte ID that you can access.
+PacketEvents has some static constant byte IDs.
+It is extremely easy to find the packet you want as the name of the constant bytes are usually very close to the packet name.
+
+Here is how to determine if a ‘Use Entity’ packet was sent.
+
+```java
+public class PacketProcessor implements PacketListener
+{
+    public void onReceive(PacketReceiveEvent event) {
+        if(event.getPacketId() == PacketType.Client.USE_ENTITY) {
+            //It is a use entity packet
+        }
+    }
+
+}
+```
+
 PacketEvents has a few other inbuilt packets.
 In-built  packets:
 
 * PacketReceiveEvent
 Each time the server receives a packet from the client.
 
-* PacketSendEvent
-Each time the server sends a packet to the client.
+* **PacketSendEvent** Each time the server sends a packet to the client.
 
-* PlayerInjectEvent
-Each time the server injects a client.
+* **PlayerInjectEvent** Each time the server injects a client.
 
-* PlayerUninjectEvent
+* **PlayerUninjectEvent**
 Each time the server ejects(“uninjects”) a client.
 
 PacketReceive and PacketSend event are always called async by PacketEvents.
 
 PlayerInjectEvent and PlayerUninjectEvent can be called sync or async.
 They therefore have a function called #isAsync(), PacketEvents passes whether the event is being called sync or async in the constructor.
+
+PacketEvents lets you also create your own events, it is real simple.
+Just have a look at the PacketReceiveEvent and you should know how to do it.
+
