@@ -98,7 +98,7 @@ This doesn’t mean we support all these 1.7.10 spigot forks, but this feature c
 
 The auto resolve client protocol version setting is only useful if you are trying to detect client versions.
 At the moment, PacketEvents can only detect your client version if you have ProtocolLib, ViaVersion, or ProtocolSupport available.
-If none of these are available, PacketEvents will fail to detect your server version.
+If none of these are available, PacketEvents will fail to detect your client’s client version.
 So you can use this setting to let PacketEvents assume the client version is the same as the server version.
 
 `Why is this set to false by default?`
