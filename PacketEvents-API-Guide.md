@@ -203,11 +203,32 @@ public class PacketProcessor implements PacketListener
 }
 ```
 
+Now that we have determined what exact packet was sent, what do we do now?
+PacketEvents has packet wrappers.
+Packet wrappers help us access data from these packets.
+PacketEvents does all the dirty work to support all the supported versions and all you need to do is use our wrappers.
+Our wrappers are fast and easy to use, and fully documented, have a look at the JavaDoc.
+As PacketEvents is relatively new, we don’t every single wrapper, but we but we have wrappers for the most commonly used packets.
+
+```java
+public class PacketProcessor implements PacketListener
+{
+    public void onReceive(PacketReceiveEvent event) {
+        if(event.getPacketId() == PacketType.Client.USE_ENTITY) {
+            WrappedPacketInUseEntity useEntityPacket = new WrappedPacketInUseEntity(event.getNMSPacket());
+            Entity entity = useEntityPacket.getEntity();
+            EntityUseAction action = useEntityPacket.getAction();
+        }
+    }
+
+}
+```
+
+
 PacketEvents has a few other inbuilt packets.
 In-built  packets:
 
-* PacketReceiveEvent
-Each time the server receives a packet from the client.
+* **PacketReceiveEvent** Each time the server receives a packet from the client.
 
 * **PacketSendEvent** Each time the server sends a packet to the client.
 
