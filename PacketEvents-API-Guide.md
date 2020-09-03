@@ -165,3 +165,18 @@ public class Main extends JavaPlugin
         PacketEvents.stop();
     }
 }
+```
+
+PacketEvents’ event system is very similar to Bukkit’s event system.
+You need to make a method, in this method you need to pass in the event you want to listen to into the argument parameters.
+Make sure that you also annotate the method with the ‘PacketHandler’ annotation.
+
+```java
+public class PacketProcessor implements PacketListener
+{
+    @PacketHandler
+    public void onPacketReceive(PacketReceiveEvent event) {
+        
+    }
+}
+```
