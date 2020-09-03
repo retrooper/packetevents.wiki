@@ -67,7 +67,8 @@ Current Settings:
 **What is the async player injection setting?**
 
 The async player injection setting declares if players should be injected synchronously or asynchronously.
-Having this on can improve performance, especially when lots of players try joining your server at once.
+Having this setting on will also allow the player to intercept their packets on a separate single thread.
+Having this on can improve performance, when lots of players try joining your server at once, and fixes some issues with your server where players will be experiencing higher ping than usual.
 
 `Why is it set to false by default?`
 
@@ -130,4 +131,6 @@ public class Main extends JavaPlugin
     }
 }
 ```
+
+
 
