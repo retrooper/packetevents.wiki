@@ -180,3 +180,25 @@ public class PacketProcessor implements PacketListener
     }
 }
 ```
+
+Now the onReceive method will be called each time the server receives a packet from the client.
+
+PacketEvents has a few other inbuilt packets.
+In-built  packets:
+
+* PacketReceiveEvent
+Each time the server receives a packet from the client.
+
+* PacketSendEvent
+Each time the server sends a packet to the client.
+
+* PlayerInjectEvent
+Each time the server injects a client.
+
+* PlayerUninjectEvent
+Each time the server ejects(“uninjects”) a client.
+
+PacketReceive and PacketSend event are always called async by PacketEvents.
+
+PlayerInjectEvent and PlayerUninjectEvent can be called sync or async.
+They therefore have a function called #isAsync(), PacketEvents passes whether the event is being called sync or async in the constructor.
