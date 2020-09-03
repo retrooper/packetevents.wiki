@@ -132,5 +132,16 @@ public class Main extends JavaPlugin
 }
 ```
 
+### How to listen to packets
 
+To listen to packets you need to implement the PacketListener interface in your planned packet listener.
+Then we need to register this packet listener.
 
+Here is how to implement a PacketListener.
+
+```java
+public class PacketProcessor implements PacketListener
+{
+
+}
+```
