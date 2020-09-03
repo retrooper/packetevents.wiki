@@ -145,3 +145,23 @@ public class PacketProcessor implements PacketListener
 
 }
 ```
+
+Here is how to register a packet listener.
+
+```java
+public class Main extends JavaPlugin
+{
+    public void onLoad() {
+        PacketEvents.load();
+    }
+
+    public void onEnable() {
+        PacketEvents.start(this);
+
+        PacketEvents.getAPI().getEventManager().registerListener(new PacketProcessor());
+    }
+
+    public void onDisable() {
+        PacketEvents.stop();
+    }
+}
