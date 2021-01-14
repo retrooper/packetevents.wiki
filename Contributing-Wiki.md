@@ -1,4 +1,4 @@
-### Contributing to PacketEvents
+# Contributing to PacketEvents
 
 ## Contributing vs Forking
 If your contribution won't benefit the majority of the community, make a fork instead! Many developers like to contribute changes that only themselves. We deny such contributions.
@@ -9,7 +9,7 @@ If your contribution won't benefit the majority of the community, make a fork in
 * Make a pull request to the **dev** branch, NOT the master branch.
 Make sure to keep checking on this wiki just to make sure we haven't made any changes.
 
-## FAQ
+## Frequently Asked Questions
 **Do I become a copyright holder of PacketEvents if my contribution gets accepted?**\
 No. retrooper is the only copyright holder of PacketEvents.
 
