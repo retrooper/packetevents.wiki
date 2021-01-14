@@ -4,7 +4,7 @@
 If your contribution won't benefit the majority of the community, make a fork instead! Many developers like to contribute changes that only themselves. We deny such contributions.
 
 ## How to contribute
-* Fork the GitHub repository.
+* Fork the PacketEvents GitHub repository.
 * Commit your changes to your fork.
 * Make a pull request to the **dev** branch, NOT the master branch.
 Make sure to keep checking on this wiki just to make sure we haven't made any changes.
