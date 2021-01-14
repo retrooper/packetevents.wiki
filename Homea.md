@@ -1,1 +1,0 @@
-Check out the PacketEvents Setup Guide and the PacketEvents Basics 
