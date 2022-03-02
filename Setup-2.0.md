@@ -1,6 +1,6 @@
 # Setup
 
-We have guides for the most common ways people like to use PacketEvents.
+Beginners can get stuck while setting this library up. This guide is here to help you.
 
 # Using Maven 
 Add this repository to your pom.xml
