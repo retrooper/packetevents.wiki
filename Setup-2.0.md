@@ -46,8 +46,7 @@ Replace **PLATFORM** with the platform you are developing for. (For example **sp
 Replace **VERSION** with a PacketEvents version. (For example 2.0-SNAPSHOT to always be on the latest commit)
 Versions can be found here: https://jitpack.io/#retrooper/packetevents
 
-```gradle
-implementation 'com.github.retrooper.packetevents:PLATFORM:VERSION'
+```gradle compileOnly 'com.github.retrooper.packetevents:PLATFORM:VERSION'
 ```
 You need the PacketEvents plugin on your server for your plugin to work.
 Add this to your plugin.yml
