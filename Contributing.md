@@ -1,22 +1,8 @@
 # Contributing to PacketEvents
 
-## Contributing vs Forking
-If your contribution won't benefit the majority of the community, make a fork instead! Many developers like to contribute changes that only benefit themselves. We deny such contributions.
-
 ## How to contribute
 * Fork the PacketEvents GitHub repository.
 * Commit your changes to your fork.
-* Make a pull request to the **dev** branch, NOT the master branch.
-Make sure to keep checking on this wiki just to make sure we haven't made any changes.
+* Make a pull request.
 
-## FAQ
-**Do I get any credit for my changes?**\
-Yes. You will be credited in the next release(or pre-release) changelog if your code has been tested to work. The GitHub repository will also display you as a contributor.
-
-**How do contributors get a role on the discord server?**
-* Make a "Contributor Application" ticket.
-* Make sure your GitHub account is linked to your discord account using Discord's Connections feature.
-* Let us know you want the contributors role in the ticket.
-
-**Is there a private contributors chat channel on the discord server?**\
-Yes. Contributors may have discussions in the "contributors-chat" channel on the discord server.
+If you want a role on our discord server, just join and ask for it. Make sure your GitHub account is linked to your Discord using the Connections feature.
