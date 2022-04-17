@@ -1,6 +1,6 @@
 # Setup
 
-Beginners can get stuck while setting this library up. This guide is here to help you.
+Learn how to setup 2.0 PacketEvents.
 
 # Using Maven 
 Add this repository to your pom.xml
