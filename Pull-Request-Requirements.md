@@ -1,7 +1,9 @@
 We love to receive your pull requests. You have a chance to contribute your ideas. There are a few things you need to look out for before submitting a PR.
 
 # Some of these include
-* Making sure every file you create has our license notice (if you've taken code from elsewhere, this gets a bit complicated, and in that case just ask me about it)
+* Have a short, but clear title (and description) explaining what your PR will do.
+* Please avoid making multiple PRs, to solve one issue. You can push multiple commits and submit one PR.
+* Make sure every file you create has our license notice at the very top. (if you've taken code from elsewhere, this gets a bit complicated, and in that case just ask me about it)
 ```java
 /*
  * This file is part of packetevents - https://github.com/retrooper/packetevents
@@ -20,4 +22,5 @@ We love to receive your pull requests. You have a chance to contribute your idea
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 ```
