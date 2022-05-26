@@ -3,8 +3,8 @@ We love to receive your pull requests. You have a chance to contribute your idea
 # Some of these include
 * Have a short, but clear title (and description) explaining what your PR will do.
 * Make sure your changes actually work. Test them and if possible, show us debugs or reports to prove your code works. (Might not be necessary for minor patches)
-* Make sure every file you create has our license notice at the very top. (if you've taken code from elsewhere, this gets a bit complicated, and in that case just ask me about it)
 * Make sure tabs are used (4 spaces) and not anything else.
+* Make sure every file you create has our license notice at the very top. (if you've taken code from elsewhere, this gets a bit complicated, and in that case just ask me about it)
 ```java
 /*
  * This file is part of packetevents - https://github.com/retrooper/packetevents
