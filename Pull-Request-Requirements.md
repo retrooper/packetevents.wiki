@@ -1,14 +1,16 @@
 We love to receive your pull requests. You have a chance to contribute your ideas. There are a few things you need to look out for before submitting a PR.
 
+
 # Some of these include
-* Have a short, but clear title (and description) explaining what your PR will do.
-* Make sure your changes actually work. Test them and if possible, show us debugs or reports to prove your code works. (Might not be necessary for minor patches)
-* Make sure tabs are used (4 spaces) and not anything else.
+* **Propose your changes** in a GitHub issue before working on your PR. This allows us to tell you beforehand if we are even willing to merge such a change and also allows us to give you advice.
+* Have a **short, but clear title** (and description) explaining what your PR will do.
+* Test your changes. Make sure they actually work and if possible, show us debugs or reports to prove your code works. (Might not be necessary for minor patches)
+* Make sure tab spaces are used (4 spaces) and not 2 or anything else.
 * Make sure every file you create has our license notice at the very top. (if you've taken code from elsewhere, this gets a bit complicated, and in that case just ask me about it)
 ```java
 /*
  * This file is part of packetevents - https://github.com/retrooper/packetevents
- * Copyright (C) 2021 retrooper and contributors
+ * Copyright (C) 2022 retrooper and contributors
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
