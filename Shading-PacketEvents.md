@@ -1,6 +1,4 @@
-# Setup
-
-Learn how to safely shade PacketEvents by following this guide. Make sure to follow each step to avoid any issues.
+# Learn how to safely shade PacketEvents by following this guide. Make sure to follow each step to avoid any issues.
 
 # Step 1 - Get the Maven/Gradle dependency
 
