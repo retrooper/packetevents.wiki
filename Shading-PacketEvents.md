@@ -32,7 +32,7 @@ Add the packetevents dependency to your build.gradle
 Replace **PLATFORM** with the platform you are developing for. (For example **spigot** or **bungeecord**)
 
 ```gradle 
-compileOnly 'com.github.retrooper.packetevents:PLATFORM:2.0.0-SNAPSHOT'
+implementation 'com.github.retrooper.packetevents:PLATFORM:2.0.0-SNAPSHOT'
 ```
 
 # Step 2 - Relocate PacketEvents packages
