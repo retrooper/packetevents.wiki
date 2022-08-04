@@ -41,7 +41,7 @@ compileOnly 'com.github.retrooper.packetevents:PLATFORM:2.0.0-SNAPSHOT'
 
 Now that you have the dependency, you can use the maven-shade-plugin(on Maven) or shadowJar(on Gradle) to shade this dependency. 
 Please relocate the following packetevents packages to avoid issues with multiple projects shading the library. Pick unique packages.
-```
+```lua
 com.github.retrooper.packetevents -> me.username.firstplugin.packetevents.api
 io.github.retrooper.packetevents -> me.username.firstplugin.packetevents.impl
 net.kyori -> me.username.firstplugin.packetevents.kyori
