@@ -52,7 +52,7 @@ On Gradle you insert a minimize() inside the shadowJar task.
 On Maven you can set <minimizeJar> to true in your maven-shade-plugin configuration.
 
 # Step 4 - Add necessary Soft-Depends (Only applies to the Spigot module)
-If you are developing a Spigot/Paper/etc server plugin, listen carefully.
+If you are developing a **Spigot/Paper/etc** server plugin, **listen carefully**.
 You are going to want to open up your plugin.yml and soft-depend these plugins;
 ```yml
 softdepend:
