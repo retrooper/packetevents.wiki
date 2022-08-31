@@ -48,8 +48,8 @@ The relocated packages I made up are just examples, I don't care what you use.
 
 # Step 3 - (Optional) Minimize PacketEvents
 You can minimize the dependency to save space. Classes you don't use will not be shipped with your plugin allowing you to have a much smaller jar. This should clear up the packet wrappers you aren't using.
-On Gradle you insert a minimize() inside the shadowJar task.
-On Maven you can set <minimizeJar> to true in your maven-shade-plugin configuration.
+On Gradle you insert a `minimize()` inside the shadowJar task.
+On Maven you can set `<minimizeJar>` to true in your maven-shade-plugin configuration.
 
 # Step 4 - Add necessary Soft-Depends (Only applies to the Spigot module)
 If you are developing a **Spigot/Paper/etc** server plugin, **listen carefully**.
