@@ -37,3 +37,6 @@ SpigotConversionUtil.toBukkitMaterialData(WrappedBlockState);
 ```
 
 However, for efficiency reasons as 1.13+ conversions use a lot of strings, you are encouraged to minimize conversions with bukkit if possible.
+
+**Should I specify client version?**
+On backend servers such as paper or spigot, you should not.  This option is left in for proxies and should not be used in bukkit.  In general, if there is a method to specify client version, there should also be a another method without it that you should use instead.
