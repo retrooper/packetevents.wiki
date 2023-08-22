@@ -2,7 +2,7 @@
 
 PacketEvents is a Gradle project written in Java 8. Building it is a speedy and easy process.
 \
-We build PacketEvents using Java 8 but you may build it with a newer Java version if you wish. (Do so if you can)
+We build PacketEvents using Java 8 but you may build it with a newer Java version if you wish. 
 
 ### Requirements
 * Git
