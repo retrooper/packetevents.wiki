@@ -3,7 +3,6 @@
 # Step 1 - Download PacketEvents from our official Jenkins
 Download the latest build on our Jenkins: https://ci.codemc.io/job/retrooper/job/packetevents/
 \
-PacketEvents 2.0.0 is currently a snapshot version, so make sure to frequently update it to catch up with our bug fixes.
 
 # Step 2 - Get the Maven/Gradle dependency
 
