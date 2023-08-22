@@ -6,18 +6,18 @@
 Add this repository to your pom.xml
 ```xml
 <repository>
-    <id>codemc-snapshots</id>
-    <url>https://repo.codemc.io/repository/maven-snapshots/</url>
+    <id>codemc-releases</id>
+    <url>https://repo.codemc.io/repository/maven-releases/</url>
 </repository>
 ```
 Add the packetevents dependency to your pom.xml. 
 \
-Replace **PLATFORM** with the platform you are developing for. (For example **spigot** or **bungeecord**)
+Replace **PLATFORM** with the platform you are developing for. (Supported platforms: **spigot**, **bungeecord** or **velocity**)
 ```xml
 <dependency>
     <groupId>com.github.retrooper.packetevents</groupId>
     <artifactId>PLATFORM</artifactId>
-    <version>2.0.0-SNAPSHOT</version>
+    <version>2.0.0</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -25,14 +25,14 @@ Replace **PLATFORM** with the platform you are developing for. (For example **sp
 ### Using Gradle
 Add this repository to your build.gradle
 ```gradle
-maven { url 'https://repo.codemc.io/repository/maven-snapshots/' }
+maven { url 'https://repo.codemc.io/repository/maven-releases/' }
 ```
 Add the packetevents dependency to your build.gradle 
 \
-Replace **PLATFORM** with the platform you are developing for. (For example **spigot** or **bungeecord**)
+Replace **PLATFORM** with the platform you are developing for. (Supported platforms: **spigot**, **bungeecord** or **velocity**)
 
 ```gradle 
-implementation 'com.github.retrooper.packetevents:PLATFORM:2.0.0-SNAPSHOT'
+implementation 'com.github.retrooper.packetevents:PLATFORM:2.0.0'
 ```
 
 # Step 2 - Relocate PacketEvents packages
