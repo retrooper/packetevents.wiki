@@ -38,9 +38,8 @@ Replace **PLATFORM** with the platform you are developing for. (For example **sp
 compileOnly 'com.github.retrooper.packetevents:PLATFORM:2.0.0'
 ```
 
-# Step 3 - Depend on PacketEvents in your plugin.yml (Only applies to Spigot module)
+# Step 3 - Depend on PacketEvents in your plugin.yml
 ```yml
-load: POSTWORLD
 depend:
 - packetevents
 ```
