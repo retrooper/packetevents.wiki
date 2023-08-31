@@ -1,7 +1,8 @@
 # How to depend on a pre-built PacketEvents jar
 
-# Step 1 - Download PacketEvents from our official Jenkins
-Download the latest build on our Jenkins: https://ci.codemc.io/job/retrooper/job/packetevents/
+# Step 1 - Download PacketEvents
+Download the latest release on [Modrinth](https://modrinth.com/plugin/packetevents)\
+Download our development builds on [Jenkins](https://ci.codemc.io/job/retrooper/job/packetevents)
 
 # Step 2 - Get the Maven/Gradle dependency
 
