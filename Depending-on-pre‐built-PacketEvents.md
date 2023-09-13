@@ -1,8 +1,8 @@
 # How to depend on a pre-built PacketEvents jar
 
 # Step 1 - Download PacketEvents
-Download the latest release on [Modrinth](https://modrinth.com/plugin/packetevents)\
-Download our development builds on [Jenkins](https://ci.codemc.io/job/retrooper/job/packetevents)
+**Option 1:** Download the latest **stable** release on [Modrinth](https://modrinth.com/plugin/packetevents)\
+**Option 2:** Download our latest development build on [Jenkins](https://ci.codemc.io/job/retrooper/job/packetevents)
 
 # Step 2 - Get the Maven/Gradle dependency
 
@@ -21,7 +21,7 @@ Replace **PLATFORM** with the platform you are developing for. (For example **sp
 <dependency>
     <groupId>com.github.retrooper.packetevents</groupId>
     <artifactId>PLATFORM</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.2</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -36,7 +36,7 @@ Add the packetevents dependency to your build.gradle
 Replace **PLATFORM** with the platform you are developing for. (For example **spigot** or **bungeecord**)
 
 ```gradle 
-compileOnly 'com.github.retrooper.packetevents:PLATFORM:2.0.0'
+compileOnly 'com.github.retrooper.packetevents:PLATFORM:2.0.2'
 ```
 
 # Step 3 - Depend on PacketEvents in your plugin.yml
