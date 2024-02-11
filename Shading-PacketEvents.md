@@ -53,7 +53,7 @@ On Maven you can set `<minimizeJar>` to true in your maven-shade-plugin configur
 
 # Step 4 - Add necessary Soft-Depends (Only applies to the Spigot module)
 If you are developing a **Spigot/Paper/etc** server plugin, **read this carefully**.
-You are going to want to open up your plugin.yml and soft-depend these plugins;
+You are going to want to open up your plugin.yml and soft-depend these plugins:
 ```yml
 softdepend:
   - ProtocolLib
@@ -63,6 +63,7 @@ softdepend:
   - ViaRewind
   - Geyser-Spigot
 ```
+This ensures that our injector is loaded last and will therefore operate correctly.
 
 # Discord Server
 If you need any more support, consider joining the discord server: https://discord.gg/prqzNg9tRU
