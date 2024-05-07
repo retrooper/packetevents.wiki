@@ -4,7 +4,7 @@ We love to receive your pull requests. You have a chance to contribute your idea
 # Some of these include
 * **Propose your changes** in a GitHub issue before working on your PR. This allows us to tell you beforehand if we are even willing to merge such a change and also allows us to give you advice.
 * Have a **short, but clear title** (and description) explaining what your PR will do.
-* Test your changes. Make sure they actually work and if possible, show us debugs or reports to prove your code works. (Might not be necessary for minor patches)
+* **Test your changes**. Make sure they actually work and if possible, show us debugs or reports to prove your code works. (Might not be necessary for minor patches)
 * Make sure tab spaces are used (4 spaces) and not 2 or anything else.
 * Make sure every file you create has our license notice at the very top. (if you've taken code from elsewhere, this gets a bit complicated, and in that case just ask me about it)
 ```java
