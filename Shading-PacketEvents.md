@@ -42,9 +42,8 @@ Please relocate the following packetevents packages to avoid issues with multipl
 ```lua
 com.github.retrooper.packetevents -> me.username.firstplugin.packetevents.api
 io.github.retrooper.packetevents -> me.username.firstplugin.packetevents.impl
-net.kyori -> me.username.firstplugin.packetevents.kyori
 ```
-The relocated packages I made up are just examples, I don't care what you use.
+The relocated packages I made up are just examples, you may pick whatever you wish.
 
 # Step 3 - (Optional) Minimize PacketEvents
 You can minimize the dependency to save space. Classes you don't use will not be shipped with your plugin allowing you to have a much smaller jar. This should clear up the packet wrappers you aren't using.
