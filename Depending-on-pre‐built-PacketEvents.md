@@ -2,7 +2,7 @@
 
 # Step 1 - Download PacketEvents
 **Option 1:** Download the latest **stable** release on [Modrinth](https://modrinth.com/plugin/packetevents)\
-**Option 2:** Download our latest development build on [Jenkins](https://ci.codemc.io/job/retrooper/job/packetevents)
+**Option 2:** Download our development builds on [Jenkins](https://ci.codemc.io/job/retrooper/job/packetevents)
 
 # Step 2 - Get the Maven/Gradle dependency
 
