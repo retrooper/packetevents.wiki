@@ -15,9 +15,9 @@ Add the packetevents dependency to your pom.xml.
 Replace **PLATFORM** with the platform you are developing for. (Supported platforms: **spigot**, **bungeecord** or **velocity**)
 ```xml
 <dependency>
-    <groupId>com.github.retrooper.packetevents</groupId>
-    <artifactId>PLATFORM</artifactId>
-    <version>2.3.0</version>
+    <groupId>com.github.retrooper</groupId>
+    <artifactId>packetevents-PLATFORM</artifactId>
+    <version>2.4.0</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -32,7 +32,7 @@ Add the packetevents dependency to your build.gradle
 Replace **PLATFORM** with the platform you are developing for. (Supported platforms: **spigot**, **bungeecord** or **velocity**)
 
 ```gradle 
-implementation 'com.github.retrooper.packetevents:PLATFORM:2.3.0'
+implementation 'com.github.retrooper:packetevents-PLATFORM:2.4.0'
 ```
 
 # Step 2 - Relocate PacketEvents packages
