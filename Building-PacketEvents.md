@@ -6,7 +6,7 @@ Regardless of the Gradle JVM being Java 21, PacketEvents is still written with t
 ### Requirements
 * Git
 * Gradle
-* Java 21+ for Gradle JVM
+* Java 21+ (for Gradle JVM)
 
 ### Step 1 - Clone the repository
 Clone the packetevents repository using this Git command:
