@@ -9,6 +9,10 @@ Add this repository to your pom.xml
     <id>codemc-releases</id>
     <url>https://repo.codemc.io/repository/maven-releases/</url>
 </repository>
+<repository>
+    <id>codemc-snapshots</id>
+    <url>https://repo.codemc.io/repository/maven-snapshots/</url>
+</repository>
 ```
 Add the packetevents dependency to your pom.xml. 
 \
@@ -25,7 +29,8 @@ Replace **PLATFORM** with the platform you are developing for. (Supported platfo
 ### Using Gradle
 Add this repository to your build.gradle
 ```gradle
-maven { url 'https://repo.codemc.io/repository/maven-releases/' }
+maven { url = uri("https://repo.codemc.io/repository/maven-releases/") }
+maven { url = uri("https://repo.codemc.io/repository/maven-snapshots/") }
 ```
 Add the packetevents dependency to your build.gradle 
 \
