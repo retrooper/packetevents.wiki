@@ -16,6 +16,11 @@ git clone --branch 2.0 https://github.com/retrooper/packetevents.git
 
 ### Step 2 - Build the Gradle Project using the build task
 Build with this command:
-```gradle
-gradlew build
+```sh
+./gradlew build
+```
+
+For building building packetevents project without [Adventure api](https://github.com/KyoriPowered/adventure) shaded in.
+```sh
+./gradlew build -Pno-adv
 ```
