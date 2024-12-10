@@ -20,7 +20,7 @@ Build with this command:
 ./gradlew build
 ```
 
-For building building packetevents project without [Adventure api](https://github.com/KyoriPowered/adventure) shaded in.
+How to build packetevents without the [Adventure API](https://github.com/KyoriPowered/adventure) shaded in:
 ```sh
 ./gradlew build -Pno-adv
 ```
