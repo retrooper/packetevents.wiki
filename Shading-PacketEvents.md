@@ -21,7 +21,7 @@ Replace **PLATFORM** with the platform you are developing for. (Supported platfo
 <dependency>
     <groupId>com.github.retrooper</groupId>
     <artifactId>packetevents-PLATFORM</artifactId>
-    <version>2.6.0</version>
+    <version>2.7.0</version>
     <scope>compile</scope>
 </dependency>
 ```
@@ -37,7 +37,7 @@ Add the packetevents dependency to your build.gradle
 Replace **PLATFORM** with the platform you are developing for. (Supported platforms: **spigot**, **bungeecord** or **velocity**)
 
 ```gradle 
-implementation 'com.github.retrooper:packetevents-PLATFORM:2.6.0'
+implementation 'com.github.retrooper:packetevents-PLATFORM:2.7.0'
 ```
 
 # Step 2 - Relocate PacketEvents packages
