@@ -21,7 +21,7 @@ Replace **PLATFORM** with the platform you are developing for. (Supported platfo
 <dependency>
     <groupId>com.github.retrooper</groupId>
     <artifactId>packetevents-PLATFORM</artifactId>
-    <version>2.9.3</version>
+    <version>2.9.5</version>
     <scope>compile</scope>
 </dependency>
 ```
