@@ -25,7 +25,7 @@ Replace **PLATFORM** with the platform you are developing for. (For example **sp
 <dependency>
     <groupId>com.github.retrooper</groupId>
     <artifactId>packetevents-PLATFORM</artifactId>
-    <version>2.9.3</version>
+    <version>2.9.5</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -41,7 +41,7 @@ Add the packetevents dependency to your build.gradle
 Replace **PLATFORM** with the platform you are developing for. (For example **spigot** or **bungeecord**)
 
 ```gradle 
-compileOnly 'com.github.retrooper:packetevents-PLATFORM:2.9.3'
+compileOnly 'com.github.retrooper:packetevents-PLATFORM:2.9.5'
 ```
 
 # Step 3 - Depend on PacketEvents in your plugin.yml
