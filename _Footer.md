@@ -1,5 +1,3 @@
 # Welcome to our Wiki
 
-
-Examples of how to use PacketEvents \
-[Click this!](https://github.com/retrooper/packetevents-example)
+### To learn more about PacketEvents, check out our detailed [guide](https://docs.packetevents.com).
