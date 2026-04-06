@@ -1,12 +1,12 @@
 # How to build PacketEvents
 
-Building PacketEvents requires the Gradle JVM to use **Java 21** due to our unit tests. \
-Regardless of the Gradle JVM being Java 21, PacketEvents is still written with the **Java 8** SDK and will produce a JAR for **Java 8**.
+Building PacketEvents requires the Gradle JVM to use **Java 25**. \
+Regardless of the Gradle JVM being Java 25, PacketEvents is still written with the **Java 8** SDK and will produce a JAR for **Java 8**.
 
 ### Requirements
 * Git
 * Gradle
-* Java 21+ (for Gradle JVM)
+* Java 25 (for Gradle JVM)
 
 ### Step 1 - Clone the repository
 Clone the packetevents repository using this Git command:
